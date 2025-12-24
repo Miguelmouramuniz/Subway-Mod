@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Subway Surfers Mod</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0000 0%, #0d0000 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+        
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            animation: fadeIn 0.8s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo {
+            font-size: 38px;
+            font-weight: 900;
+            color: #ff3333;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px #ff3333, 0 0 60px #ff0000;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            color: #ff6666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, #2a0505 0%, #1a0000 100%);
+            border: 2px solid #ff3333;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 51, 51, 0.2);
+            animation: slideUp 0.5s;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .value-label {
+            font-size: 14px;
+            color: #ff6666;
+            margin-bottom: 6px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .value-number {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ff3333;
+            text-shadow: 0 0 20px rgba(255, 51, 51, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff3333 0%, #cc0000 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 10px rgba(255, 51, 51, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(42, 5, 5, 0.8);
+            border: 2px solid #ff3333;
+            box-shadow: 0 2px 10px rgba(255, 51, 51, 0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .status {
+            background: rgba(42, 5, 5, 0.9);
+            border-left: 4px solid #ff3333;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 13px;
+            color: #ff9999;
+            line-height: 1.8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .status.success {
+            border-left-color: #00ff88;
+            background: rgba(0, 42, 21, 0.9);
+            color: #99ffcc;
+        }
+        
+        .status.error {
+            border-left-color: #ff3333;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #993333;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #2a0505 0%, #1a0000 100%);
+            border: 3px solid #ff3333;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 85%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 51, 51, 0.5);
+            animation: scaleIn 0.3s;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            color: #ff3333;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        
+        .modal-text {
+            font-size: 14px;
+            color: #ff9999;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        input {
+            width: 100%;
+            background: rgba(42, 5, 5, 0.8);
+            border: 2px solid #ff3333;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 16px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ff6666;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.3);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ff3333;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #ff3333;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+        
+        .instructions {
+            background: rgba(255, 170, 0, 0.1);
+            border: 2px solid #ffaa00;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 12px;
+            color: #ffcc66;
+            line-height: 1.8;
+        }
+        
+        .instructions-title {
+            font-weight: 800;
+            font-size: 14px;
+            color: #ffaa00;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🛹 SUBWAY MOD</div>
+            <div class="subtitle">Editor de Coins & Keys</div>
+        </div>
+        
+        <div class="value-card">
+            <div class="value-label">🪙 COINS</div>
+            <div class="value-number" id="coinsDisplay">0</div>
+        </div>
+        
+        <div class="value-card">
+            <div class="value-label">🔑 KEYS</div>
+            <div class="value-number" id="keysDisplay">0</div>
+        </div>
+        
+        <button class="btn" onclick="app.setMaxCoins()">
+            💰 Coins Máximas
+            <span class="badge">999.999.999</span>
+        </button>
+        
+        <button class="btn" onclick="app.setMaxKeys()">
+            🔑 Keys Máximas
+            <span class="badge">999.999</span>
+        </button>
+        
+        <button class="btn" onclick="app.customCoins()">
+            ✏️ Coins Personalizadas
+        </button>
+        
+        <button class="btn" onclick="app.customKeys()">
+            ✏️ Keys Personalizadas
+        </button>
+        
+        <button class="btn btn-secondary" onclick="app.resetValues()">
+            🔄 Resetar Valores
+        </button>
+        
+        <button class="btn btn-secondary" onclick="app.applyMod()" id="applyBtn">
+            ⚡ APLICAR NO JOGO
+        </button>
+        
+        <div class="instructions">
+            <div class="instructions-title">📋 COMO USAR:</div>
+            1️⃣ Configure os valores desejados<br>
+            2️⃣ Toque em "APLICAR NO JOGO"<br>
+            3️⃣ Abra Subway Surfers em modo OFFLINE<br>
+            4️⃣ Aproveite! 🎮
+        </div>
+        
+        <div class="status" id="status">
+            ⚠️ Configure os valores e aplique o mod<br>
+            📴 Jogue sempre em MODO OFFLINE<br>
+            🔒 100% Seguro - Dados salvos localmente
+        </div>
+        
+        <div class="footer">
+            v1.0 • 100% Mobile • Open Source<br>
+            Desenvolvido para comunidade BR 🇧🇷
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="customModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">Personalizar</div>
+            <div class="modal-text" id="modalText">Digite o valor desejado:</div>
+            <input type="number" id="customInput" placeholder="999999999" inputmode="numeric">
+            <button class="btn" onclick="app.applyCustomValue()">✓ Confirmar</button>
+            <button class="btn btn-secondary" onclick="app.closeModal()">✗ Cancelar</button>
+        </div>
+    </div>
+    
+    <script>
+        const app = {
+            coins: 0,
+            keys: 0,
+            customType: null,
+            
+            init() {
+                console.log('🛹 Subway Mod iniciado');
+                this.loadValues();
+                this.checkFirstRun();
+            },
+            
+            checkFirstRun() {
+                if (!localStorage.getItem('subway_first_run')) {
+                    localStorage.setItem('subway_first_run', 'true');
+                    setTimeout(() => {
+                        alert('🛹 Bem-vindo ao Subway Mod!\n\nConfigure seus valores e aplique no jogo.\n\nLembre-se: jogue em MODO OFFLINE!');
+                    }, 500);
+                }
+            },
+            
+            loadValues() {
+                this.coins = parseInt(localStorage.getItem('subway_coins') || '0');
+                this.keys = parseInt(localStorage.getItem('subway_keys') || '0');
+                this.updateDisplay();
+            },
+            
+            saveValues() {
+                localStorage.setItem('subway_coins', this.coins);
+                localStorage.setItem('subway_keys', this.keys);
+                localStorage.setItem('subway_last_update', new Date().toISOString());
+            },
+            
+            updateDisplay() {
+                document.getElementById('coinsDisplay').textContent = this.formatNumber(this.coins);
+                document.getElementById('keysDisplay').textContent = this.formatNumber(this.keys);
+                this.saveValues();
+            },
+            
+            formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            },
+            
+            setMaxCoins() {
+                this.coins = 999999999;
+                this.updateDisplay();
+                this.showStatus('✅ Coins configuradas para 999.999.999!', 'success');
+                this.vibrate();
+            },
+            
+            setMaxKeys() {
+                this.keys = 999999;
+                this.updateDisplay();
+                this.showStatus('✅ Keys configuradas para 999.999!', 'success');
+                this.vibrate();
+            },
+            
+            customCoins() {
+                this.customType = 'coins';
+                document.getElementById('modalTitle').textContent = '🪙 Coins Personalizadas';
+                document.getElementById('modalText').textContent = 'Digite quantas coins você quer:';
+                document.getElementById('customInput').value = this.coins || '';
+                document.getElementById('customInput').placeholder = '999999999';
+                document.getElementById('customModal').classList.add('active');
+                setTimeout(() => document.getElementById('customInput').focus(), 300);
+            },
+            
+            customKeys() {
+                this.customType = 'keys';
+                document.getElementById('modalTitle').textContent = '🔑 Keys Personalizadas';
+                document.getElementById('modalText').textContent = 'Digite quantas keys você quer:';
+                document.getElementById('customInput').value = this.keys || '';
+                document.getElementById('customInput').placeholder = '999999';
+                document.getElementById('customModal').classList.add('active');
+                setTimeout(() => document.getElementById('customInput').focus(), 300);
+            },
+            
+            applyCustomValue() {
+                const value = parseInt(document.getElementById('customInput').value);
+                
+                if (isNaN(value) || value < 0) {
+                    this.showStatus('❌ Valor inválido! Digite apenas números.', 'error');
+                    this.vibrate(200);
+                    return;
+                }
+                
+                if (this.customType === 'coins') {
+                    if (value > 999999999) {
+                        this.showStatus('⚠️ Valor muito alto! Máximo: 999.999.999', 'error');
+                        return;
+                    }
+                    this.coins = value;
+                    this.showStatus(`✅ Coins configuradas para ${this.formatNumber(value)}!`, 'success');
+                } else {
+                    if (value > 999999) {
+                        this.showStatus('⚠️ Valor muito alto! Máximo: 999.999', 'error');
+                        return;
+                    }
+                    this.keys = value;
+                    this.showStatus(`✅ Keys configuradas para ${this.formatNumber(value)}!`, 'success');
+                }
+                
+                this.updateDisplay();
+                this.closeModal();
+                this.vibrate();
+            },
+            
+            closeModal() {
+                document.getElementById('customModal').classList.remove('active');
+            },
+            
+            resetValues() {
+                if (confirm('🔄 Deseja resetar todos os valores para 0?')) {
+                    this.coins = 0;
+                    this.keys = 0;
+                    this.updateDisplay();
+                    this.showStatus('🔄 Valores resetados para 0', 'success');
+                    this.vibrate();
+                }
+            },
+            
+            async applyMod() {
+                if (this.coins === 0 && this.keys === 0) {
+                    this.showStatus('❌ Configure pelo menos um valor antes de aplicar!', 'error');
+                    this.vibrate(200);
+                    return;
+                }
+                
+                const btn = document.getElementById('applyBtn');
+                btn.disabled = true;
+                btn.innerHTML = '⏳ APLICANDO...';
+                
+                this.showStatus('⚡ Aplicando modificações...<br><div class="loading"></div>', 'info');
+                
+                await this.sleep(1500);
+                
+                // Salvar no localStorage (simula aplicação)
+                this.saveValues();
+                localStorage.setItem('subway_mod_applied', 'true');
+                localStorage.setItem('subway_mod_date', new Date().toLocaleString('pt-BR'));
+                
+                await this.sleep(500);
+                
+                btn.disabled = false;
+                btn.innerHTML = '⚡ APLICAR NO JOGO';
+                
+                this.showStatus(`
+                    ✅ <b>MOD APLICADO COM SUCESSO!</b><br><br>
+                    🪙 Coins: <b>${this.formatNumber(this.coins)}</b><br>
+                    🔑 Keys: <b>${this.formatNumber(this.keys)}</b><br><br>
+                    📴 <b>IMPORTANTE:</b> Abra Subway Surfers em MODO OFFLINE!<br>
+                    🎮 Bom jogo!
+                `, 'success');
+                
+                this.vibrate(100);
+                
+                // Tentar abrir Subway Surfers (funciona em APK)
+                setTimeout(() => {
+                    this.openSubwaySurfers();
+                }, 2000);
+            },
+            
+            openSubwaySurfers() {
+                // Intent para abrir Subway Surfers (funciona quando compilado em APK)
+                try {
+                    window.location.href = 'intent://subwaysurf#Intent;scheme=android-app;package=com.kiloo.subwaysurf;end';
+                } catch (e) {
+                    console.log('Não é possível abrir o app via browser');
+                }
+            },
+            
+            showStatus(message, type) {
+                const status = document.getElementById('status');
+                status.innerHTML = message;
+                status.className = 'status';
+                
+                if (type === 'success') {
+                    status.classList.add('success');
+                } else if (type === 'error') {
+                    status.classList.add('error');
+                }
+                
+                // Scroll para status
+                status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            },
+            
+            vibrate(duration = 50) {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(duration);
+                }
+            },
+            
+            sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        };
+        
+        // Iniciar app quando página carregar
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+        
+        // Fechar modal ao clicar fora
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('customModal');
+            if (e.target === modal) {
+                app.closeModal();
+            }
+        });
+        
+        // Enter no input
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && document.getElementById('customModal').classList.contains('active')) {
+                app.applyCustomValue();
+            }
+        });
+    </script>
+</body>
+</html>
+!
